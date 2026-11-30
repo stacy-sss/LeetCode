@@ -3,14 +3,13 @@ public:
     vector<vector<string>> groupAnagrams(vector<string>& strs) {
        std::unordered_map<std::string, std::vector<std::string>> m;
        for(auto s : strs){
-        string original = s;
-        std::sort(s.begin(), s.end());
-        string new_str = s;
-        m[new_str].push_back(original);
+            std::string old_s = s;
+            std::sort(s.begin(), s.end());
+            m[s].push_back(old_s);
        }
-       std::vector<vector<string>> res;
-       for(const auto v : m){
-        res.push_back(v.second);
+       vector<vector<string>> res;
+       for(auto [k,v] : m){
+        res.push_back(v);
        }
        return res;
     }
